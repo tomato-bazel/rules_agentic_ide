@@ -5,7 +5,7 @@ load("//rules:defs.bzl", "agent_bundle", "agent_ruleset", "agent_skill", "mcp_se
 package(default_visibility = ["//visibility:public"])
 
 # The per-IDE projection CONSTRUCT queries, exported so consumer repos
-# (e.g. savvi-studio-full/.agents) can reference them in their own
+# (e.g. a downstream workspace's .agents) can reference them in their own
 # agent_bundle / sparql_query targets:
 #   "@rules_agentic_ide//rdf/projections:claude_code/mcp.rq"
 exports_files(glob(["**/*.rq"]))
