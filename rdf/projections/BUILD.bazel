@@ -32,8 +32,8 @@ rdf_dataset(
 sparql_query(
     name = "claude_skills",
     dataset = ":example_canonical",
-    query = "claude_code/skills.rq",
     out_format = "turtle",
+    query = "claude_code/skills.rq",
 )
 
 # Same projection emitted as N-Triples — the line-oriented, dependency
@@ -41,8 +41,8 @@ sparql_query(
 sparql_query(
     name = "claude_skills_nt",
     dataset = ":example_canonical",
-    query = "claude_code/skills.rq",
     out_format = "ntriples",
+    query = "claude_code/skills.rq",
 )
 
 # The SAME canonical skill, fanned out to the other two IDEs — proving
@@ -52,15 +52,15 @@ sparql_query(
 sparql_query(
     name = "copilot_skills_nt",
     dataset = ":example_canonical",
-    query = "copilot/skills.rq",
     out_format = "ntriples",
+    query = "copilot/skills.rq",
 )
 
 sparql_query(
     name = "cursor_skills_nt",
     dataset = ":example_canonical",
-    query = "cursor/skills.rq",
     out_format = "ntriples",
+    query = "cursor/skills.rq",
 )
 
 # One bundle: the same canonical skill projected to all three IDEs and
@@ -94,8 +94,8 @@ rdf_dataset(
 sparql_query(
     name = "claude_rulesets_nt",
     dataset = ":example_ruleset_canonical",
-    query = "claude_code/rulesets.rq",
     out_format = "ntriples",
+    query = "claude_code/rulesets.rq",
 )
 
 # The SAME canonical ruleset, fanned out to the other two IDEs — proving
@@ -105,15 +105,15 @@ sparql_query(
 sparql_query(
     name = "copilot_rulesets_nt",
     dataset = ":example_ruleset_canonical",
-    query = "copilot/rulesets.rq",
     out_format = "ntriples",
+    query = "copilot/rulesets.rq",
 )
 
 sparql_query(
     name = "cursor_rulesets_nt",
     dataset = ":example_ruleset_canonical",
-    query = "cursor/rulesets.rq",
     out_format = "ntriples",
+    query = "cursor/rulesets.rq",
 )
 
 # One bundle: the same canonical ruleset projected to all three IDEs and
@@ -140,8 +140,8 @@ rdf_dataset(
 sparql_query(
     name = "claude_mcp_nt",
     dataset = ":example_mcp_canonical",
-    query = "claude_code/mcp.rq",
     out_format = "ntriples",
+    query = "claude_code/mcp.rq",
 )
 
 # The SAME canonical MCP graph projected to Cursor's .cursor/mcp.json. Proves
@@ -151,8 +151,8 @@ sparql_query(
 sparql_query(
     name = "cursor_mcp_nt",
     dataset = ":example_mcp_canonical",
-    query = "cursor/mcp.rq",
     out_format = "ntriples",
+    query = "cursor/mcp.rq",
 )
 
 # Full round-trip: ONE canonical graph (skill + ruleset + MCP) projected
@@ -160,9 +160,9 @@ sparql_query(
 rdf_dataset(
     name = "example_all_canonical",
     srcs = [
-        "testdata/example_skill.ttl",
-        "testdata/example_ruleset.ttl",
         "testdata/example_mcp.ttl",
+        "testdata/example_ruleset.ttl",
+        "testdata/example_skill.ttl",
     ],
     in_format = "turtle",
 )
@@ -187,11 +187,20 @@ agent_bundle(
 # bundle unions their authored TTL closures into the projection graph.
 # Produces the same filespec as :all_surfaces (which hand-wires the
 # dataset), proving the rules compose into the canonical graph.
-agent_skill(name = "debugging_def", def_ttl = ["testdata/example_skill.ttl"])
+agent_skill(
+    name = "debugging_def",
+    def_ttl = ["testdata/example_skill.ttl"],
+)
 
-agent_ruleset(name = "engineering_def", def_ttl = ["testdata/example_ruleset.ttl"])
+agent_ruleset(
+    name = "engineering_def",
+    def_ttl = ["testdata/example_ruleset.ttl"],
+)
 
-mcp_server(name = "servers_def", def_ttl = ["testdata/example_mcp.ttl"])
+mcp_server(
+    name = "servers_def",
+    def_ttl = ["testdata/example_mcp.ttl"],
+)
 
 agent_bundle(
     name = "from_rules",

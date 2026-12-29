@@ -67,6 +67,8 @@ def agent_bundle(name, projections, members = None, graph = None, visibility = N
         authored graph the projection queries run against.
       projections: list of `.rq`/`.sparql` CONSTRUCT query labels/files,
         one per IDE × surface. Each emits an `aide:OutputFile` graph.
+      members: `agent_*` definition targets to merge into the graph, instead
+        of passing `graph`.
       visibility: standard visibility for the bundle target.
     """
     if (members == None) == (graph == None):

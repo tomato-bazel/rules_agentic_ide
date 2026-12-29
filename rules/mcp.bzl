@@ -163,8 +163,17 @@ def mcp_network_server(name, url, transport = "http", headers = None, **kwargs):
     )
 
 def mcp_system_server(name, command, args = None, env = None, **kwargs):
-    """Escape hatch: a raw system binary on PATH (NON-HERMETIC). Use only
-    for servers with no packaged artifact yet; prefer a host that pins."""
+    """Escape hatch: a raw system binary on PATH (NON-HERMETIC).
+
+    Use only for servers with no packaged artifact yet; prefer a host that pins.
+
+    Args:
+      name: target name, also the server's name.
+      command: the binary to run, found on PATH.
+      args: arguments for `command`.
+      env: environment variables for the server.
+      **kwargs: forwarded to the underlying target.
+    """
     _emit_mcp_server(
         name = name,
         server_name = name,
@@ -176,11 +185,22 @@ def mcp_system_server(name, command, args = None, env = None, **kwargs):
     )
 
 def mcp_oci_server(name, image, digest, args = None, env = None, docker = "docker", **kwargs):
-    """An MCP server in a container, pinned by `digest`, launched via
-    `docker run -i --rm <image>@<digest>`. Reproducible (digest is the
-    pin); docker is the runtime, so this is pinned-but-not-bazel-hermetic.
-    For full bazel-native, pull the image via rules_oci and wrap the
-    resulting launcher with `mcp_bazel_server` instead."""
+    """An MCP server in a container, pinned by `digest`.
+
+    Launched via `docker run -i --rm <image>@<digest>`. Reproducible (digest is
+    the pin); docker is the runtime, so this is pinned-but-not-bazel-hermetic.
+    For full bazel-native, pull the image via rules_oci and wrap the resulting
+    launcher with `mcp_bazel_server` instead.
+
+    Args:
+      name: target name, also the server's name.
+      image: image repository, without a tag.
+      digest: the image digest, `sha256:...`.
+      args: arguments passed after the image.
+      env: environment variables for the server.
+      docker: the container command to run.
+      **kwargs: forwarded to the underlying target.
+    """
     ref = "{}@{}".format(image, digest)
     _emit_mcp_server(
         name = name,

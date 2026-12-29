@@ -1,4 +1,7 @@
-module(name = "rules_agentic_ide", version = "0.0.4")
+module(
+    name = "rules_agentic_ide",
+    version = "0.0.4",
+)
 
 bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
@@ -14,16 +17,43 @@ register_toolchains(
 )
 
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
-rust.toolchain(edition = "2021", versions = ["1.95.0"])
+rust.toolchain(
+    edition = "2021",
+    versions = ["1.95.0"],
+)
 use_repo(rust, "rust_toolchains")
+
 register_toolchains("@rust_toolchains//:all")
 
 crate = use_extension("@rules_rust//crate_universe:extension.bzl", "crate", isolate = True)
-crate.spec(package = "anyhow", version = "1.0")
-crate.spec(package = "serde_json", version = "1.0")
-crate.spec(package = "sha2", version = "0.10")
-crate.spec(features = ["derive"], package = "clap", version = "4.5")
-crate.spec(features = ["rdfc-10"], package = "oxrdf", version = "=0.3.6")
-crate.spec(package = "oxttl", version = "=0.2.6")
+crate.spec(
+    package = "anyhow",
+    version = "1.0",
+)
+crate.spec(
+    package = "serde_json",
+    version = "1.0",
+)
+crate.spec(
+    package = "sha2",
+    version = "0.10",
+)
+crate.spec(
+    features = ["derive"],
+    package = "clap",
+    version = "4.5",
+)
+crate.spec(
+    features = ["rdfc-10"],
+    package = "oxrdf",
+    version = "=0.3.6",
+)
+crate.spec(
+    package = "oxttl",
+    version = "=0.2.6",
+)
 crate.from_specs(name = "crates")
 use_repo(crate, "crates")
+
+# README.md and docs/ are generated.
+bazel_dep(name = "rules_readme", version = "0.0.6", dev_dependency = True)
