@@ -11,8 +11,8 @@ package(default_visibility = ["//visibility:public"])
 rust_library(
     name = "agentic_ide_projection",
     srcs = glob(["src/**/*.rs"]),
-    edition = "2021",
     crate_name = "agentic_ide_projection",
+    edition = "2021",
     deps = [
         "@crates//:anyhow",
         "@crates//:serde_json",

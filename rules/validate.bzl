@@ -20,8 +20,14 @@ load("@rules_rdf//validate:defs.bzl", "rdf_validate_test")
 DEFAULT_AIDE_SHAPES = "@rules_agentic_ide//rdf/shapes:aide_shapes.ttl"
 
 def agent_validate(name, graph, shapes = None, **kwargs):
-    """Validate `graph` (an rdf_dataset / RdfDatasetInfo) against `shapes`
-    (default: the framework's aide: shapes). Fails the test on violations."""
+    """Test that `graph` conforms to `shapes`; violations fail the test.
+
+    Args:
+      name: target name.
+      graph: an rdf_dataset, or any target with RdfDatasetInfo.
+      shapes: SHACL shapes; the framework's `aide:` shapes by default.
+      **kwargs: forwarded to `rdf_validate_test`.
+    """
     rdf_validate_test(
         name = name,
         dataset = graph,

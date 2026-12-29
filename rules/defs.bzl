@@ -15,9 +15,6 @@ composes straight into the canonical graph `agent_bundle` runs against.
 """
 
 load(":bundle.bzl", _agent_bundle = "agent_bundle")
-load(":validate.bzl", _agent_validate = "agent_validate")
-load(":skill.bzl", _agent_skill = "agent_skill")
-load(":ruleset.bzl", _agent_ruleset = "agent_ruleset")
 load(":command.bzl", _agent_command = "agent_command")
 load(
     ":mcp.bzl",
@@ -35,6 +32,9 @@ load(
     _AgentSkillInfo = "AgentSkillInfo",
     _McpServerInfo = "McpServerInfo",
 )
+load(":ruleset.bzl", _agent_ruleset = "agent_ruleset")
+load(":skill.bzl", _agent_skill = "agent_skill")
+load(":validate.bzl", _agent_validate = "agent_validate")
 
 agent_bundle = _agent_bundle
 agent_validate = _agent_validate
